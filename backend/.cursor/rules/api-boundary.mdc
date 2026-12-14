@@ -1,0 +1,19 @@
+---
+description: Seller and public API boundaries, validation, and error responses
+globs: src/**/*.ts,test/**/*.ts,backend/**/*.ts
+alwaysApply: false
+---
+
+# API boundary
+
+Read `docs/06-API-SPECIFICATION.md` before adding or changing a route. Implement only paths defined there.
+
+- Base path `/api/v1`. JSON. Bearer JWT on seller routes. Public routes are only those marked public in the spec.
+- Validate bodies and query parameters with DTOs before use.
+- Use standard HTTP status codes and the same error response everywhere. The spec does not define that body yet, so do not invent one. Never include `passwordHash`.
+- Derive the store from the authenticated user. Ignore a client-supplied store id as proof of ownership.
+- Public reads resolve the store by slug and return only published stores and products.
+- Plan limits and Pro access are enforced here. A frontend success flag never activates a paid plan.
+- Order creation runs in a transaction, snapshots item name and price, and uses server prices.
+- Prevent a retried checkout from creating a second order. If the spec has no mechanism yet, record that gap instead of inventing one.
+- Keep Swagger in sync with the route you change.

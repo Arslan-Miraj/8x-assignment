@@ -1,0 +1,562 @@
+.guest-store {
+  --gs-ink: #123d83;
+  --gs-muted: rgba(18, 61, 131, 0.68);
+  --gs-paper: #ffffff;
+  --gs-surface: #ffffff;
+  --gs-surface-alt: #dff2ff;
+  --gs-input-fill: #f4f9ff;
+  --gs-border: #123d8340;
+  --gs-accent: #16a9fa;
+  --gs-accent-hover: #123d83;
+  --gs-accent-soft: #dff2ff;
+  --gs-on-accent: #ffffff;
+  --gs-success: #397653;
+  --gs-warning: #a66a25;
+  --gs-danger: #b5483d;
+  --gs-overlay: rgba(18, 61, 131, 0.48);
+  --gs-max-width: 1440px;
+  --gs-text-width: 680px;
+  --gs-section: 48px;
+  --gs-gutter: 20px;
+  --gs-header-height: 68px;
+
+  --background: var(--gs-paper);
+  --foreground: var(--gs-ink);
+  --card: var(--gs-surface);
+  --card-foreground: var(--gs-ink);
+  --popover: var(--gs-surface);
+  --popover-foreground: var(--gs-ink);
+  --primary: var(--gs-ink);
+  --primary-foreground: var(--gs-surface);
+  --secondary: var(--gs-surface-alt);
+  --secondary-foreground: var(--gs-ink);
+  --muted: var(--gs-surface-alt);
+  --muted-foreground: var(--gs-muted);
+  --accent: var(--gs-accent-soft);
+  --accent-foreground: var(--gs-ink);
+  --destructive: var(--gs-danger);
+  --border: var(--gs-border);
+  --input: var(--gs-border);
+  --ring: var(--gs-accent);
+
+  font-family: Inter, Arial, sans-serif;
+  color: var(--gs-ink);
+}
+
+@media (min-width: 768px) {
+  .guest-store {
+    --gs-section: 64px;
+    --gs-gutter: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .guest-store {
+    --gs-section: clamp(72px, 9vw, 128px);
+    --gs-gutter: clamp(24px, 5vw, 80px);
+    --gs-header-height: 88px;
+  }
+}
+
+.guest-store .gs-on-navy {
+  background: var(--gs-ink);
+  color: #fff;
+}
+
+.guest-store .gs-on-accent {
+  background: var(--gs-accent);
+  color: #fff;
+}
+
+.guest-store .gs-display-xl {
+  font-family: 'Lilita One', Arial, sans-serif;
+  font-size: clamp(3.5rem, 10vw, 8.125rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+
+.guest-store .gs-h1 {
+  font-family: 'Lilita One', Arial, sans-serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+
+.guest-store .gs-h2 {
+  font-family: 'Lilita One', Arial, sans-serif;
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.guest-store .gs-logo {
+  font-family: 'Lilita One', Arial, sans-serif;
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.guest-store .gs-nav-link {
+  font-family: 'League Spartan', Arial, sans-serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.guest-store .gs-nav-link:hover,
+.guest-store .gs-nav-link[aria-current='page'] {
+  color: #fff;
+}
+
+.guest-store .gs-body {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.guest-store .gs-body-large {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.guest-store .gs-story p + p,
+.guest-store .gs-story ul {
+  margin-top: 1rem;
+}
+
+.guest-store .gs-story ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+
+.guest-store .gs-story li + li {
+  margin-top: 0.35rem;
+}
+
+.guest-store .gs-button {
+  display: inline-flex;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gs-ink);
+  padding-inline: 24px;
+  color: var(--gs-on-accent);
+  font-family: 'League Spartan', Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.guest-store .gs-button:hover {
+  background: var(--gs-accent);
+}
+
+.guest-store .gs-button:focus-visible {
+  outline: 2px solid var(--gs-accent);
+  outline-offset: 2px;
+}
+
+.guest-store .gs-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.guest-store .gs-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.guest-store .gs-pill {
+  display: inline-flex;
+  height: 40px;
+  align-items: center;
+  border: 1px solid var(--gs-border);
+  border-radius: 999px;
+  background: transparent;
+  padding: 0 16px;
+  color: var(--gs-ink);
+  font-family: 'League Spartan', Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.guest-store .gs-pill[aria-pressed='true'] {
+  border-color: var(--gs-accent);
+  background: var(--gs-accent);
+  color: #fff;
+}
+
+.guest-store .gs-card-add {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  display: inline-flex;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gs-accent);
+  color: #fff;
+  font-family: 'League Spartan', Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 180ms ease, transform 180ms ease, background-color 180ms ease;
+}
+
+.guest-store .gs-card-add:hover {
+  background: var(--gs-accent);
+  filter: brightness(0.92);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .guest-store .gs-card-add {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  .guest-store .group:hover .gs-card-add,
+  .guest-store .group:focus-within .gs-card-add {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.guest-store .gs-icon-button {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  padding: 0;
+  color: var(--gs-ink);
+  cursor: pointer;
+}
+
+.guest-store .gs-icon-button:hover {
+  background: var(--gs-surface-alt);
+}
+
+.guest-store .gs-icon-button:focus-visible {
+  outline: 2px solid var(--gs-accent);
+  outline-offset: 2px;
+}
+
+.guest-store .gs-on-navy .gs-icon-button,
+.guest-store .gs-on-accent .gs-icon-button {
+  color: #fff;
+}
+
+.guest-store .gs-on-navy .gs-icon-button:hover,
+.guest-store .gs-on-accent .gs-icon-button:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.guest-store .gs-on-navy .gs-icon-button:focus-visible,
+.guest-store .gs-on-accent .gs-icon-button:focus-visible {
+  outline-color: #fff;
+}
+
+.guest-store input[type='checkbox'],
+.guest-store input[type='radio'] {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--gs-accent);
+}
+
+.guest-store .gs-field {
+  height: 48px;
+  border: 1px solid var(--gs-border);
+  border-radius: 16px;
+  background: var(--gs-input-fill);
+  padding-inline: 12px;
+  color: var(--gs-ink);
+  font-size: 0.9375rem;
+  box-shadow: none;
+}
+
+.guest-store textarea.gs-field {
+  height: auto;
+  min-height: 7.5rem;
+  padding-block: 12px;
+}
+
+.guest-store .gs-field:focus-visible {
+  outline: 2px solid var(--gs-accent);
+  outline-offset: 0;
+  box-shadow: none;
+}
+
+.guest-store .gs-field[aria-invalid='true'] {
+  border-color: var(--gs-danger);
+  box-shadow: none;
+}
+
+.guest-store .gs-field[aria-invalid='true']:focus-visible {
+  outline-color: var(--gs-danger);
+}
+
+.guest-store .gs-field:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.guest-store .gs-cart-panel {
+  display: grid;
+  gap: 20px;
+  width: min(100%, 32rem);
+  margin-top: 28px;
+  border: 1px solid var(--gs-border);
+  border-radius: 28px;
+  background: var(--gs-paper);
+  padding: 24px;
+}
+
+.guest-store .gs-checkout-section {
+  padding-block: 36px 72px;
+}
+
+.guest-store .gs-checkout {
+  display: grid;
+  gap: 28px;
+}
+
+.guest-store .gs-checkout-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 88px;
+  gap: 12px;
+  align-items: end;
+  width: min(100%, 42rem);
+}
+
+.guest-store .gs-checkout-intro p {
+  max-width: 34rem;
+  margin-top: 12px;
+  color: var(--gs-muted);
+}
+
+.guest-store .gs-checkout-character {
+  width: 100%;
+  height: auto;
+}
+
+.guest-store .gs-checkout-layout {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+}
+
+.guest-store .gs-checkout-card,
+.guest-store .gs-checkout-aside {
+  border-radius: 28px;
+  padding: 24px;
+}
+
+.guest-store .gs-checkout-card {
+  display: grid;
+  gap: 20px;
+  background: var(--gs-surface-alt);
+}
+
+.guest-store .gs-checkout-aside {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  border: 1px solid var(--gs-border);
+  background: var(--gs-paper);
+}
+
+.guest-store .gs-checkout-aside h2 {
+  font-family: 'League Spartan', Arial, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.guest-store .gs-checkout-field {
+  display: grid;
+  gap: 8px;
+}
+
+.guest-store .gs-checkout-label {
+  font-family: 'League Spartan', Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.guest-store .gs-checkout-card .gs-field {
+  background: #fff;
+}
+
+.guest-store .gs-checkout-error {
+  font-size: 0.8125rem;
+  color: var(--gs-danger);
+}
+
+.guest-store .gs-checkout-lines {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guest-store .gs-checkout-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.guest-store .gs-checkout-line img,
+.guest-store .gs-checkout-thumb {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  background: var(--gs-surface-alt);
+  object-fit: cover;
+}
+
+.guest-store .gs-checkout-line-name {
+  font-family: 'League Spartan', Arial, sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.guest-store .gs-checkout-meta {
+  margin-top: 4px;
+  color: var(--gs-muted);
+  font-size: 0.8125rem;
+}
+
+.guest-store .gs-checkout-price {
+  margin-left: auto;
+  font-family: 'League Spartan', Arial, sans-serif;
+  font-weight: 700;
+}
+
+.guest-store .gs-checkout-totals {
+  display: grid;
+  gap: 10px;
+  border-top: 1px solid var(--gs-border);
+  padding-top: 16px;
+}
+
+.guest-store .gs-checkout-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: 'League Spartan', Arial, sans-serif;
+  font-weight: 700;
+}
+
+.guest-store .gs-checkout-row span:last-child {
+  text-align: right;
+}
+
+.guest-store .gs-checkout-quiet {
+  font-family: Inter, Arial, sans-serif;
+  font-weight: 400;
+  color: var(--gs-muted);
+}
+
+.guest-store .gs-checkout-edit {
+  width: fit-content;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--gs-accent);
+  font-family: 'League Spartan', Arial, sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.guest-store .gs-checkout-edit:hover {
+  color: var(--gs-ink);
+}
+
+.guest-store .gs-checkout-submit {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .guest-store .gs-checkout-intro {
+    grid-template-columns: minmax(0, 1fr) 120px;
+  }
+
+  .guest-store .gs-checkout-card,
+  .guest-store .gs-checkout-aside {
+    padding: 28px;
+  }
+}
+
+@media (min-width: 960px) {
+  .guest-store .gs-checkout-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+    gap: 28px;
+  }
+
+  .guest-store .gs-checkout-aside {
+    position: sticky;
+    top: calc(var(--gs-header-height) + 20px);
+  }
+}
+
+.guest-store .gs-closed {
+  position: sticky;
+  top: var(--gs-header-height);
+  z-index: 30;
+  margin: 0;
+  background: var(--gs-surface);
+  color: var(--gs-ink);
+  border-bottom: 1px solid var(--gs-border);
+  padding: 14px var(--gs-gutter);
+  font-family: 'League Spartan', Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+body:has(.guest-store) [data-slot='sheet-overlay'],
+body:has(.guest-store) [data-slot='dialog-overlay'] {
+  background: transparent;
+}
+
+@media (min-width: 810px) {
+  .guest-store .gs-menu-button {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guest-store *,
+  .guest-store *::before,
+  .guest-store *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

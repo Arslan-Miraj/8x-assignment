@@ -1,0 +1,22 @@
+---
+description: Shopfront frontend context. React, Vite, and the shared /docs contracts.
+alwaysApply: true
+---
+
+# Shopfront frontend
+
+This directory is the Shopfront client. Follow the root `AGENTS.md`. Read `/docs` before adding a screen or an API call. Do not copy those docs into components.
+
+- Stack from `docs/04-SYSTEM-ARCHITECTURE.md`: React, TypeScript, Vite, Tailwind CSS, shadcn/ui.
+- Tailwind CSS 4, shadcn/ui, React Router, and TanStack Query are already configured. Do not introduce another component library or router.
+- Screens live in three apps under `src/apps`: `storefront` is the Shopfront landing page, `admin` is the seller dashboard, and `guest` is the public store where customers order. Shared UI and the API client stay outside those apps.
+- Responsibilities: seller dashboard, public storefront, cart, checkout, and calling the API.
+- Mobile-first. Every screen that fetches data has loading, empty, and error states.
+- The cart is client state. There is no cart table.
+- Plan limits are displayed here and enforced by the API. Do not treat a local flag as Pro access.
+- Public configuration may ship to the browser. Secrets must not.
+
+```tsx
+// Checkout shows amounts returned by the API. The cart does not set the price.
+order.total
+```

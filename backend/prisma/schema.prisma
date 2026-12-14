@@ -1,0 +1,312 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id              String    @id @default(uuid())
+  name            String
+  email           String    @unique
+  emailVerifiedAt DateTime?
+  passwordHash    String
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  store           Store?
+}
+
+model EmailVerification {
+  email      String    @id
+  codeHash   String
+  salt       String
+  expiresAt  DateTime
+  sentAt     DateTime
+  attempts   Int       @default(0)
+  verifiedAt DateTime?
+}
+
+enum SelectionType {
+  SINGLE
+  MULTIPLE
+}
+
+enum OrderStatus {
+  new
+  preparing
+  ready_to_pick
+  ready_to_deliver
+  delivered
+}
+
+enum OrderType {
+  delivery
+  pickup
+}
+
+enum RiderAvailability {
+  available
+  busy
+  inactive
+}
+
+enum RiderAccountStatus {
+  active
+  inactive
+}
+
+enum DeliveryStatus {
+  order_confirmed
+  preparing
+  ready_for_pickup
+  picked_up_by_rider
+  out_for_delivery
+  delivered
+}
+
+model Store {
+  id           String   @id @default(uuid())
+  userId       String   @unique
+  user         User     @relation(fields: [userId], references: [id])
+  name         String
+  businessName String
+  category     String
+  slug         String   @unique
+  description  String   @default("")
+  logoUrl          String?
+  faviconUrl       String?
+  adminName        String   @default("")
+  adminLogoUrl     String?
+  bannerUrl        String?
+  primaryColor     String?
+  heroHeading      String  @default("")
+  heroSubtext      String  @default("")
+  brandStory       String  @default("")
+  heroButtonLabel  String?
+  heroButtonUrl    String?
+  heroButtonLabel2 String?
+  heroButtonUrl2   String?
+  whatsappNumber   String   @default("")
+  address          String   @default("")
+  operatingHours   String   @default("")
+  pickupAvailable  Boolean  @default(false)
+  deliveryAvailable Boolean @default(false)
+  instagramUrl    String?
+  facebookUrl     String?
+  tiktokUrl       String?
+  isOpen          Boolean  @default(true)
+  isPublished      Boolean @default(false)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  orders       Order[]
+  customers    Customer[]
+  collections  Collection[]
+  products     Product[]
+  subscription Subscription?
+  riders       Rider[]
+}
+
+model Customer {
+  id             String   @id @default(uuid())
+  storeId        String
+  store          Store    @relation(fields: [storeId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  name           String
+  whatsappNumber String
+  phoneKey       String
+  address        String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([storeId, phoneKey])
+  @@index([storeId])
+}
+
+model Order {
+  id              String      @id @default(uuid())
+  storeId         String
+  store           Store       @relation(fields: [storeId], references: [id])
+  orderNumber     String
+  customerName    String
+  customerPhone   String
+  deliveryAddress String
+  subtotal        Decimal     @db.Decimal(12, 2)
+  total           Decimal     @db.Decimal(12, 2)
+  paymentMethod   String
+  paymentStatus   String
+  orderType       OrderType    @default(delivery)
+  status          OrderStatus @default(new)
+  riderId         String?
+  rider           Rider?      @relation(fields: [riderId, storeId], references: [id, storeId], onDelete: Restrict, onUpdate: Cascade)
+  deliveryStatus  DeliveryStatus @default(order_confirmed)
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  items           OrderItem[]
+
+  @@unique([storeId, orderNumber])
+  @@index([storeId, createdAt])
+  @@index([storeId, status])
+}
+
+model Rider {
+  id                String             @id @default(uuid())
+  storeId           String
+  store             Store              @relation(fields: [storeId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  name              String
+  phone             String
+  profileImageUrl   String?
+  availability      RiderAvailability  @default(available)
+  accountStatus     RiderAccountStatus @default(active)
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  orders            Order[]
+
+  @@unique([id, storeId])
+  @@unique([storeId, phone])
+  @@index([storeId, availability, accountStatus])
+}
+
+model OrderItem {
+  id                 String  @id @default(uuid())
+  orderId            String
+  order              Order   @relation(fields: [orderId], references: [id])
+  productId          String
+  productName        String
+  variantDescription String?
+  unitPrice          Decimal @db.Decimal(12, 2)
+  quantity           Int
+  subtotal           Decimal @db.Decimal(12, 2)
+
+  @@index([orderId])
+}
+
+model Collection {
+  id          String       @id @default(uuid())
+  storeId     String
+  store       Store        @relation(fields: [storeId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  name        String
+  slug        String
+  description String?
+  imageUrl    String?
+  parentId    String?
+  parent      Collection?  @relation("CollectionHierarchy", fields: [parentId, storeId], references: [id, storeId], onDelete: Restrict, onUpdate: Cascade)
+  children    Collection[] @relation("CollectionHierarchy")
+  products    Product[]
+  sortOrder   Int          @default(0)
+  isActive    Boolean      @default(true)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@unique([id, storeId])
+  @@unique([storeId, slug])
+  @@index([storeId, isActive, sortOrder])
+}
+
+model Product {
+  id           String           @id @default(uuid())
+  storeId      String
+  store        Store            @relation(fields: [storeId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  collectionId String?
+  collection   Collection?      @relation(fields: [collectionId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  name         String
+  slug         String
+  description  String?          @db.Text
+  price        Decimal          @db.Decimal(10, 2)
+  isPublished  Boolean          @default(false)
+  isAvailable  Boolean          @default(true)
+  featured     Boolean          @default(false)
+  sortOrder    Int              @default(0)
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  variants     ProductVariant[]
+  images       ProductImage[]
+  groups       CustomizationGroup[]
+
+  @@unique([storeId, slug])
+  @@index([storeId, isPublished, sortOrder])
+  @@index([collectionId])
+}
+
+model ProductVariant {
+  id          String   @id @default(uuid())
+  productId   String
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  name        String
+  price       Decimal  @db.Decimal(10, 2)
+  isAvailable Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([productId, sortOrder])
+}
+
+model ProductImage {
+  id        String  @id @default(uuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  imageUrl  String
+  position  Int
+
+  @@unique([productId, position])
+  @@index([productId, position])
+}
+
+model CustomizationGroup {
+  id            String                @id @default(uuid())
+  productId     String
+  product       Product               @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  name          String
+  selectionType SelectionType
+  isRequired    Boolean               @default(false)
+  minSelections Int                   @default(0)
+  maxSelections Int?
+  sortOrder     Int                   @default(0)
+  isActive      Boolean               @default(true)
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @updatedAt
+  choices       CustomizationChoice[]
+
+  @@index([productId, isActive, sortOrder])
+}
+
+model CustomizationChoice {
+  id              String             @id @default(uuid())
+  groupId         String
+  group           CustomizationGroup @relation(fields: [groupId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  name            String
+  priceAdjustment Decimal            @db.Decimal(10, 2)
+  isAvailable     Boolean            @default(true)
+  sortOrder       Int                @default(0)
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+
+  @@index([groupId, sortOrder])
+}
+
+model Plan {
+  id            String         @id @default(uuid())
+  name          String         @unique
+  monthlyPrice  Decimal        @db.Decimal(10, 2)
+  productLimit  Int?
+  subscriptions Subscription[]
+}
+
+model Subscription {
+  id                 String   @id @default(uuid())
+  storeId            String   @unique
+  store              Store    @relation(fields: [storeId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  planId             String
+  plan               Plan     @relation(fields: [planId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  status             String
+  currentPeriodStart DateTime
+  currentPeriodEnd   DateTime
+
+  @@index([planId])
+}

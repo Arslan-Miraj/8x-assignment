@@ -1,0 +1,15 @@
+---
+description: Backend module boundaries, Vitest coverage, and lint
+globs: src/**/*.ts,test/**/*.ts,backend/**/*.ts
+alwaysApply: false
+---
+
+# Backend quality
+
+- Group code by the responsibilities in `docs/04-SYSTEM-ARCHITECTURE.md`: authentication, stores, products, orders, subscriptions.
+- Controllers stay thin. Authorization and persistence rules live in services.
+- This app is ESM. Relative imports end in `.js`. Tests use Vitest (`vi.fn()`, not `jest.fn()`).
+- Cover the behavior you change with a focused unit test. Use `npm run test:e2e` only when the HTTP contract is what changed.
+- Store-owned reads and writes need the matching tenant-isolation case from `docs/09-TESTING-STRATEGY.md`.
+- Run `npm test` and `npm run lint` for the code you touched.
+- Do not add a repository, mapper, or module wrapper that has only one caller.

@@ -1,0 +1,6 @@
+-- AlterTable
+ALTER TABLE "Store" ADD COLUMN "whatsappNumber" TEXT NOT NULL DEFAULT '',
+ADD COLUMN "address" TEXT NOT NULL DEFAULT '',
+ADD COLUMN "operatingHours" TEXT NOT NULL DEFAULT '',
+ADD COLUMN "pickupAvailable" BOOLEAN NOT NULL DEFAULT false,
+ADD COLUMN "deliveryAvailable" BOOLEAN NOT NULL DEFAULT false;

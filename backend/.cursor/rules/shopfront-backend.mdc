@@ -1,0 +1,21 @@
+---
+description: Shopfront API context. NestJS with Prisma and the shared /docs contracts.
+alwaysApply: true
+---
+
+# Shopfront backend
+
+This directory is the Shopfront API. Follow the root `AGENTS.md`. Read `/docs` before changing behavior. Do not copy those docs into code or new markdown.
+
+- Stack from `docs/04-SYSTEM-ARCHITECTURE.md`: NestJS, TypeScript, Prisma, PostgreSQL.
+- Use Prisma for persistence. Do not add TypeORM, Drizzle, Mongoose, or Sequelize. Generic Nest database skills do not override this.
+- Do not add Prisma or connect a database until the task explicitly asks for that.
+- Money stays decimal, as in `docs/05-DATABASE-DESIGN.md`. Do not switch it to integer cents.
+- Leave generated skills in `.cursor/skills/nestjs*` unchanged.
+- Secrets belong in environment variables, never in source.
+
+```typescript
+// Ownership comes from the authenticated user, then the query.
+const store = await this.stores.findByUserId(user.id);
+await this.products.updateForStore(store.id, productId, input);
+```

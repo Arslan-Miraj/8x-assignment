@@ -1,0 +1,17 @@
+---
+description: Shopfront screens, forms, and REST client behavior
+globs: src/**/*.{ts,tsx},frontend/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# UI and API
+
+Read `docs/06-API-SPECIFICATION.md` and `docs/07-USER-FLOWS.md` before building a screen.
+
+- Call `/api/v1` only for paths in the API spec. Keep one typed client. Do not scatter raw URLs through components.
+- Send the seller Bearer token from the session. Do not send a store id to claim ownership.
+- Guest checkout collects name, phone, and delivery address, then places a cash-on-delivery order.
+- Validate forms before submit, and still render the API error response.
+- Paginate product and order lists. Show unpublished data only inside the seller dashboard.
+- Product images, logos, and banners use the URLs the API returns from Cloudinary.
+- Build P0 flows only. Leave P1 and out-of-scope items in `docs/03-FUNCTIONAL-SCOPE.md` unbuilt.

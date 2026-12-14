@@ -1,0 +1,14 @@
+---
+description: Frontend component structure, accessibility, and UI checks
+globs: src/**/*.{ts,tsx},frontend/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Frontend quality
+
+- Keep route screens thin. Share a component only when a second screen uses it.
+- Use semantic controls, visible labels, and keyboard access. Layout is mobile-first, then wider viewports.
+- Match loading, empty, error, and form states to `docs/09-TESTING-STRATEGY.md` section "UI Testing".
+- `/docs` does not name a frontend test runner. Do not add one unless the task asks. Manually check the UI cases for the screen you change.
+- Run `npm run lint` for the files you touched.
+- Do not duplicate backend rules, Prisma, or database access in this app.

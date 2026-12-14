@@ -1,0 +1,362 @@
+{
+  "brand": {
+    "name": "Shopfront",
+    "logo": "/storefront logo.png",
+    "favicon": "/favicon.png",
+    "tagline": "A public store link for a small business."
+  },
+  "nav": {
+    "links": [
+      { "href": "#features", "label": "Features" },
+      { "href": "#fit", "label": "Who it's for" },
+      { "href": "#pricing", "label": "Pricing" },
+      { "href": "#faq", "label": "FAQ" }
+    ],
+    "login": { "label": "Sign In", "href": "/admin/login" },
+    "cta": { "label": "Get Started", "href": "/admin/register" }
+  },
+  "hero": {
+    "eyebrow": "Get your business online in minutes.",
+    "headlineLead": "Everything Your Business Needs to ",
+    "headlineHighlight": "Sell Online",
+    "headlineEnd": ".",
+    "description": "Create your own online store, showcase your products and services, manage orders, and grow your business — all from one simple platform.",
+    "checks": ["Guest checkout", "Cash on delivery", "A store link you can share"],
+    "primaryCta": { "label": "Create Your Store", "href": "/admin" },
+    "secondaryCta": { "label": "Explore Features", "href": "#features" },
+    "images": [
+      {
+        "side": "left",
+        "src": "/northline-coffee.jpg",
+        "alt": "Northline Coffee shop"
+      },
+      {
+        "side": "right",
+        "src": "/right image.jpeg",
+        "alt": "Public storefront on a phone"
+      }
+    ]
+  },
+  "orderPreview": {
+    "title": "Orders received",
+    "status": "Live",
+    "currency": "Rs",
+    "amount": "2,450",
+    "pill": "Confirmed",
+    "note": "Order #SF-1042 · 3 items"
+  },
+  "trusted": {
+    "label": "Trusted by",
+    "brands": [
+      { "name": "Northline", "color": "#2F6FED" },
+      { "name": "Brightcart", "color": "#6B46F2" },
+      { "name": "Oaklane", "color": "#F15A24" },
+      { "name": "Parcelly", "color": "#3B6DFF" },
+      { "name": "Harbor", "color": "#123A7A" }
+    ]
+  },
+  "trades": {
+    "label": "Made for independent shops.",
+    "items": [
+      { "name": "Restaurants", "icon": "UtensilsCrossed" },
+      { "name": "Salons", "icon": "Scissors" },
+      { "name": "Fashion", "icon": "Shirt" },
+      { "name": "Retailers", "icon": "Store" },
+      { "name": "Home shops", "icon": "House" }
+    ]
+  },
+  "audiences": {
+    "id": "solutions",
+    "eyebrow": "Who it's for",
+    "headline": "A store link for the business you already run.",
+    "description": "Publish what you sell, share your store link, and take orders from customers.",
+    "items": [
+      { "title": "Restaurants", "image": "/restaurant.jpeg" },
+      { "title": "Salons", "image": "/salon.jpeg" },
+      { "title": "Fashion brands", "image": "/fashion.jpeg" },
+      { "title": "Small retailers", "image": "/rb.jpeg" },
+      { "title": "Home-based businesses", "image": "/hbs.jpeg" }
+    ]
+  },
+  "features": {
+    "id": "features",
+    "eyebrow": "Features",
+    "headline": "Everything you need to take orders.",
+    "link": { "label": "Create your store", "href": "/admin" },
+    "items": [
+      {
+        "title": "Online storefront",
+        "points": [
+          { "label": "Link", "text": "Customers open your store from a public URL, with no account." },
+          { "label": "Browse", "text": "They look through published products and open a product page." },
+          { "label": "Cart", "text": "They pick a size or color, add it, and review the cart." },
+          { "label": "Checkout", "text": "They enter a name, phone, and address, then pay cash on delivery." }
+        ],
+        "body": "A public link where customers browse products and order as guests. They never need an account."
+      },
+      {
+        "title": "Product management",
+        "points": [
+          { "label": "Details", "text": "Enter the name, price, and the rest of the product information." },
+          { "label": "Images", "text": "Upload the photos customers see in the catalogue." },
+          { "label": "Category", "text": "Place the product in a category before you publish it." },
+          { "label": "Options", "text": "Add sizes or colors, then save the product to the catalogue." }
+        ],
+        "body": "Add names, prices, images, categories, and sizes or colors. Published products show up in the catalogue."
+      },
+      {
+        "title": "Order management",
+        "points": [
+          { "label": "Incoming", "text": "Open Orders and see new cash-on-delivery orders as they arrive." },
+          { "label": "Details", "text": "Review the customer, delivery address, items, and payment." },
+          { "label": "Status", "text": "Accept the order, mark it preparing or ready, then complete or cancel it." },
+          { "label": "Receipt", "text": "Print the receipt when you need a paper copy." }
+        ],
+        "body": "See incoming orders, update their status, and print a receipt from the dashboard."
+      },
+      {
+        "title": "Customization",
+        "points": [
+          { "label": "Name", "text": "Set the business name and a short description." },
+          { "label": "Link", "text": "Choose the unique store link customers will open." },
+          { "label": "Brand", "text": "Add a logo, a banner, and basic branding." },
+          { "label": "Publish", "text": "Publish the store, then share the public URL." }
+        ],
+        "body": "Set the store name, link, logo, banner, description, and basic branding. Removing Shopfront branding is part of Pro."
+      },
+      {
+        "title": "Analytics",
+        "pro": true,
+        "points": [
+          { "label": "Range", "text": "Review today, or the last 7, 30, or 90 days." },
+          { "label": "Revenue", "text": "See order totals, leaving out rejected and cancelled orders." },
+          { "label": "Orders", "text": "Count every order in that period, and how many were completed." },
+          { "label": "Products", "text": "See which products bring in the most revenue." }
+        ],
+        "body": "Sales analytics is included on the Pro plan. Free stores see an upgrade prompt instead."
+      },
+      {
+        "title": "Customer management",
+        "pro": true,
+        "points": [
+          { "label": "Saved", "text": "Each guest checkout stores a name, WhatsApp number, and address." },
+          { "label": "List", "text": "Pro shows those customers together, newest update first." },
+          { "label": "Orders", "text": "Each row shows how many orders used that WhatsApp number." },
+          { "label": "Yours", "text": "The list includes only customers from your store." }
+        ],
+        "body": "Customer management is included on the Pro plan. Checkout still saves the customer on every plan."
+      }
+    ]
+  },
+  "howItWorks": {
+    "id": "how-it-works",
+    "eyebrow": "How it works",
+    "headline": "Create your account. Set up your store. Start selling.",
+    "steps": [
+      {
+        "title": "Create your account",
+        "body": "Register and open the seller dashboard."
+      },
+      {
+        "title": "Set up your store",
+        "body": "Add the business name, a unique link, a description, and branding."
+      },
+      {
+        "title": "Start selling",
+        "body": "Publish the store, share the link, and take cash-on-delivery orders."
+      }
+    ]
+  },
+  "benefits": {
+    "eyebrow": "Benefits",
+    "headline": "Your store, on a link you can share.",
+    "items": [
+      {
+        "title": "Own your online presence",
+        "body": "A dedicated store link, instead of selling only through social media."
+      },
+      {
+        "title": "Simplify operations",
+        "body": "Products and orders live in one dashboard."
+      },
+      {
+        "title": "Manage everything in one place",
+        "body": "The catalogue, incoming orders, and your plan stay together."
+      },
+      {
+        "title": "Reach more customers",
+        "body": "Anyone with the link can browse and order without registering."
+      }
+    ]
+  },
+  "pricing": {
+    "id": "pricing",
+    "eyebrow": "Pricing",
+    "headline": "Free, Pro, and Enterprise.",
+    "plans": [
+      {
+        "name": "Free",
+        "description": "For a first store. Publish products and take orders. Start with no monthly fee.",
+        "price": "Rs 0",
+        "period": "Per month",
+        "cta": "Get Started",
+        "href": "/admin/register",
+        "lead": true,
+        "features": [
+          "One storefront",
+          "Up to 10 published products",
+          "Basic order management",
+          "Guest checkout",
+          "Cash on delivery",
+          "Shopfront branding"
+        ]
+      },
+      {
+        "name": "Pro",
+        "description": "For stores that need more room. Everything in Free, plus analytics and your own branding.",
+        "price": "Rs 3,999",
+        "period": "Per month",
+        "cta": "Buy Now",
+        "href": "https://wa.me/923259854427?text=Hi%2C%20I%20want%20the%20Shopfront%20Pro%20plan.",
+        "features": [
+          "Unlimited published products",
+          "Custom storefront branding",
+          "Sales analytics",
+          "Customer management",
+          "CSV order export",
+          "Remove Shopfront branding"
+        ]
+      },
+      {
+        "name": "Enterprise",
+        "description": "Everything in Pro, plus priority support and a hands-on rollout.",
+        "price": "Custom",
+        "period": "Talk to us",
+        "cta": "Contact sales",
+        "href": "https://wa.me/923259854427?text=Hi%2C%20I%20want%20the%20custom%20Shopfront%20plan.",
+        "features": [
+          "Everything in Pro",
+          "Priority support",
+          "Dedicated onboarding",
+          "Hands-on rollout",
+          "Custom integrations",
+          "Custom setup"
+        ]
+      }
+    ]
+  },
+  "problems": {
+    "id": "problems",
+    "eyebrow": "Is this you?",
+    "headline": "Selling without a store of your own.",
+    "items": [
+      {
+        "title": "Selling only through social media?",
+        "body": "Customers see a post, then message you to order. A store link gives them a catalogue instead."
+      },
+      {
+        "title": "Taking orders by hand?",
+        "body": "Names, phone numbers, and addresses can land in one cash-on-delivery order instead of a chat."
+      },
+      {
+        "title": "No public catalogue?",
+        "body": "Add the name, price, images, category, and sizes or colors, then publish the product."
+      },
+      {
+        "title": "Products and orders apart?",
+        "body": "The catalogue, incoming orders, and your plan stay in one dashboard."
+      }
+    ]
+  },
+  "fit": {
+    "id": "fit",
+    "eyebrow": "Check again before you start",
+    "headline": "Is this for you?",
+    "notForYou": {
+      "title": "This is not for you if:",
+      "items": [
+        "You need a marketplace that lists many sellers",
+        "You need card payments at checkout",
+        "You need a courier booked from the store",
+        "You need a drag-and-drop site builder"
+      ]
+    },
+    "forYou": {
+      "title": "This is for you if:",
+      "items": [
+        "You run a restaurant, salon, or fashion brand",
+        "You are a small retailer or a home shop",
+        "You want a public link customers can order from",
+        "You take cash on delivery from guest checkout",
+        "You want products and orders in one dashboard"
+      ]
+    }
+  },
+  "finalCta": {
+    "headline": "Get your business online in minutes.",
+    "description": "Create your store, share the link, and take cash-on-delivery orders.",
+    "cta": { "label": "Create Your Store", "href": "/admin" }
+  },
+  "faq": {
+    "id": "faq",
+    "eyebrow": "FAQ",
+    "headline": "Setup, pricing, orders, payments, customization.",
+    "items": [
+      {
+        "question": "How do I set up a store?",
+        "answer": "Register, open the dashboard, enter the business name, choose a unique link, and add a description and branding. Publish the store to get a public URL you can share."
+      },
+      {
+        "question": "What do the plans cost?",
+        "answer": "Free is Rs 0 per month: one storefront, up to 10 published products, basic order management, guest checkout, cash on delivery, and Shopfront branding. Pro is Rs 3,999 per month and adds unlimited products, custom branding, sales analytics, customer management, CSV order export, and removal of Shopfront branding. Enterprise includes everything in Pro, plus priority support, dedicated onboarding, a hands-on rollout, custom integrations, and a custom setup."
+      },
+      {
+        "question": "How do orders work?",
+        "answer": "Customers check out as guests with a name, phone number, and delivery address. You review the order, update its status, and can print a receipt."
+      },
+      {
+        "question": "How do customers pay?",
+        "answer": "Customers pay cash on delivery. Checkout does not take card payments."
+      },
+      {
+        "question": "What can I customize?",
+        "answer": "You can set the store name, unique link, logo, banner, description, and basic branding. Removing Shopfront branding is part of Pro."
+      }
+    ]
+  },
+  "footer": {
+    "wordmark": "Shopfront",
+    "socials": [
+      { "label": "Instagram", "href": "https://instagram.com" },
+      { "label": "Facebook", "href": "https://facebook.com" },
+      { "label": "LinkedIn", "href": "https://www.linkedin.com" },
+      { "label": "WhatsApp", "href": "https://wa.me/923259854427" }
+    ],
+    "contact": {
+      "title": "Contact",
+      "email": "arslanmiraj131@gmail.com",
+      "phone": "+92 325 9854427",
+      "phoneHref": "tel:+923259854427",
+      "address": "SA Gardens. Phase 2, Lahore",
+      "addressHref": "https://www.google.com/maps/search/?api=1&query=SA%20Gardens%20Phase%202%20Lahore"
+    },
+    "columns": [
+      {
+        "title": "Product",
+        "links": [
+          { "label": "Features", "href": "#features" },
+          { "label": "Pricing", "href": "#pricing" },
+          { "label": "FAQ", "href": "#faq" }
+        ]
+      },
+      {
+        "title": "Company",
+        "links": [
+          { "label": "Who it's for", "href": "#fit" },
+          { "label": "FAQ", "href": "#faq" },
+          { "label": "Seller dashboard", "href": "/admin" }
+        ]
+      }
+    ]
+  }
+}
